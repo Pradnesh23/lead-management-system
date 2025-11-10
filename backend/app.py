@@ -9,11 +9,18 @@ import csv
 import io
 
 app = Flask(__name__)
-CORS(app, origins=["http://localhost:3000", "http://localhost:3001"], 
+
+# Get environment variables with fallbacks
+ALLOWED_ORIGINS = os.getenv('ALLOWED_ORIGINS', 'http://localhost:3000,http://localhost:3001').split(',')
+SECRET_KEY = os.getenv('SECRET_KEY', 'your-secret-key-change-in-production')
+PORT = int(os.getenv('PORT', 5000))
+DEBUG = os.getenv('FLASK_ENV', 'development') == 'development'
+
+CORS(app, origins=ALLOWED_ORIGINS, 
      allow_headers=["Content-Type", "Authorization"],
      methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
      supports_credentials=True)
-app.config['SECRET_KEY'] = 'your-secret-key-change-in-production'
+app.config['SECRET_KEY'] = SECRET_KEY
 
 # Database setup
 def init_db():
@@ -310,4 +317,4 @@ def delete_lead(user_id, lead_id):
     return jsonify({'message': 'Lead deleted successfully!'})
 
 if __name__ == '__main__':
-    app.run(debug=True, port=5000)
+    app.run(debug=DEBUG, host='0.0.0.0', port=PORT)

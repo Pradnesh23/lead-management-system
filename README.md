@@ -91,6 +91,20 @@ A full-stack lead management application with authentication, built with Next.js
    - Delete leads
    - Export all leads as CSV
 
+## Deployment to GitHub
+
+To deploy this project to your GitHub account:
+
+1. Create a new repository on GitHub (e.g., `lead-management-system`)
+2. Add the remote origin:
+   ```
+   git remote add origin https://github.com/Pradnesh23/lead-management-system.git
+   ```
+3. Push the code:
+   ```
+   git push -u origin master
+   ```
+
 ## Development Notes
 
 - The backend uses a virtual environment to isolate dependencies
